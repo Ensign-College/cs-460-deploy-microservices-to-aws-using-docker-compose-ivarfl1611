@@ -78,6 +78,12 @@ public class TourRatingControllerTest {
     }
 
     @Test
+    void userCannotCreateRating_ShouldReturnForbidden() {
+        ResponseEntity<String> response = userRestTemplate.postForEntity(TOUR_RATINGS_URL, ratingDto, String.class);
+        assertThat(response.getStatusCode(), is(HttpStatus.FORBIDDEN));
+    }
+
+    @Test
     void testDelete() {
 
         adminRestTemplate.delete(TOUR_RATINGS_URL + "/" + CUSTOMER_ID);
